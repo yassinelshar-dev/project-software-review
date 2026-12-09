@@ -57,7 +57,7 @@ function FlapRow({ target }: { target: string }) {
     <span className="flex gap-[0.12em]">
       {shown.split("").map((ch, i) => (
         <span key={i} className="flap" data-flipping={turning[i] ? "true" : "false"}>
-          <span>{ch === " " ? " " : ch}</span>
+          <span>{ch === " " ? "\u00a0" : ch}</span>
         </span>
       ))}
     </span>
