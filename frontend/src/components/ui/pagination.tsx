@@ -101,8 +101,8 @@ function PageItem({
   children: React.ReactNode;
 }) {
   const cls = cn(
-    "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-medium",
-    current ? "bg-brand-600 text-white" : "text-ink-700 hover:bg-brand-50",
+    "inline-flex h-9 min-w-9 items-center justify-center rounded-lg px-3 text-sm font-semibold tabular-nums transition-[background-color,color,transform] duration-200 ease-out active:scale-95",
+    current ? "animate-pop bg-brand-600 text-white shadow-sm" : "text-ink-700 hover:-translate-y-px hover:bg-brand-50 hover:text-brand-700",
     disabled && "pointer-events-none opacity-40",
   );
   if (hrefFor && !disabled) {

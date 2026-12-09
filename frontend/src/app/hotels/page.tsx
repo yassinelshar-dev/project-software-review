@@ -59,7 +59,7 @@ export default async function HotelsPage({ searchParams }: PageProps<"/hotels">)
             <p className="mt-2 text-xs text-ink-500">Availability can change before you reserve. Choose rooms to see your final reservation total and assign guests.</p>
           </div>
           {data.items.length ? (
-            <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+            <div className="stagger grid gap-5 md:grid-cols-2 xl:grid-cols-3">
               {data.items.map((hotel) => <HotelResultCard key={hotel._id} hotel={hotel} query={query} />)}
             </div>
           ) : (

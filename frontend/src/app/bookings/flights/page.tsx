@@ -79,7 +79,7 @@ export default async function MyFlightBookingsPage({
 
       {data && data.items.length > 0 && (
         <>
-          <ul className="mt-6 space-y-3">
+          <ul className="stagger mt-6 space-y-3">
             {data.items.map((b) => (
               <li key={b._id}>
                 <Link

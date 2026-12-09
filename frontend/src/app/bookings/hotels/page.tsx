@@ -79,7 +79,7 @@ export default async function MyHotelBookingsPage({ searchParams }: PageProps<"/
         />
       ) : (
         <>
-          <ul className="space-y-3">
+          <ul className="stagger space-y-3">
             {data.items.map((b) => (
               <li key={b._id}>
                 <Link href={routes.myHotelBooking(b._id)} className="block rounded-xl focus-visible:outline-2 focus-visible:outline-brand-600">

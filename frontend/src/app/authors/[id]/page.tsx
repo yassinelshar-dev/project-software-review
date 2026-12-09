@@ -125,7 +125,7 @@ export default async function AuthorProfilePage({
           />
         ) : (
           <>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="stagger grid gap-4 md:grid-cols-2">
               {author.posts.items.map((post) => (
                 <BlogPostCard key={post.id} post={post} hideAuthor />
               ))}
@@ -155,7 +155,7 @@ export default async function AuthorProfilePage({
           />
         ) : (
           <>
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="stagger grid gap-4 md:grid-cols-2">
               {author.itineraries.items.map((itinerary) => (
                 <ItineraryCard
                   key={itinerary.id}

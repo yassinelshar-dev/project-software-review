@@ -92,7 +92,7 @@ export default async function MyPostsPage({
         />
       ) : data ? (
         <>
-          <ul className="space-y-4">
+          <ul className="stagger space-y-4">
             {data.items.map((post) => {
               const isPublished = post.status === PostStatus.PUBLISHED;
               return (

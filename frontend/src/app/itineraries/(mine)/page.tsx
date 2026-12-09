@@ -61,7 +61,7 @@ export default async function Page({
         <>
           <h2 className="text-lg font-semibold text-ink-900">Your trips</h2>
           {data.items.length ? (
-            <div className="grid gap-4 sm:grid-cols-2">
+            <div className="stagger grid gap-4 sm:grid-cols-2">
               {data.items.map((itinerary) => (
                 <ItineraryCard
                   key={itinerary.id}

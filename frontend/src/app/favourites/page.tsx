@@ -81,7 +81,7 @@ export default async function FavouritesPage({ searchParams }: PageProps<"/favou
         />
       ) : (
         <>
-          <ul className="grid gap-4 sm:grid-cols-2">
+          <ul className="stagger grid gap-4 sm:grid-cols-2">
             {data.items.map((f) => (
               <li key={f.id}>
                 <FavouriteCard favourite={f} />
