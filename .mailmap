@@ -1,0 +1,9 @@
+# Maps commit emails to the real team member, so `git shortlog` and `git blame`
+# show the right person. Some early commits were made with a wrong git email:
+#  - ee25247 (hotels and shared services) was written by Mohamed Hashad on a
+#    machine configured with another person's email; re-credited in PR #18.
+#  - Youssef's payments commits (11-16 Nov) used noreply@example.com.
+Mohamed Hashad <281741443+hashadm563@users.noreply.github.com> <ziad.ahmed3304@gmail.com>
+Mohamed Hashad <281741443+hashadm563@users.noreply.github.com> <hashadm563@gmail.com>
+Youssef Khafagy <67931732+youssefkhafagy1@users.noreply.github.com> <noreply@example.com>
+Omar Hisham <avatargamer150@gmail.com> <avatargamer150@gmail.com>
