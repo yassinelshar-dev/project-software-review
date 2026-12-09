@@ -28,7 +28,7 @@ async function Reviews({ hotelId, page }: { hotelId: string; page: number }) {
         Average rating <strong>{data.averageRating?.toFixed(1) ?? "–"}</strong> / 5 from {data.ratingCount} review
         {data.ratingCount === 1 ? "" : "s"}
       </p>
-      <ul className="space-y-3">
+      <ul className="stagger space-y-3">
         {data.items.map((r) => (
           <li key={r.id}>
             <Card className="p-4">

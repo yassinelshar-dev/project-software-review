@@ -1816,3 +1816,16 @@ Implement homepage flight and hotel search integration on the existing clean fea
 How the output was used:
 Verified the requested branch, HEAD/base and clean tree; reviewed authoritative requirements and actual merged contracts. Inserted a small accessible tabbed search island into the static homepage while preserving its hero, quick links and all feature cards. Reused the existing flight/hotel forms with optional compact/submit/busy props and their original defaults on results pages; left advanced filters there. Added adapters around unchanged merged parsers and official reference helpers, canonical results URLs, field-level focus/feedback, mounted independent drafts, correct one-way return omission, transition/loading and synchronous duplicate guards with Back recovery. All 13 new pure checks and 17 substantive SSR/browser scenarios passed (31 counted with the parent); existing regressions passed 60 counted tests. Final total: 88 substantive tests, 91 with three enclosing parents, zero failures/skips/cancelled. Frontend typecheck, lint and production build passed; home remains static and results dynamic. Both tabs were checked and screenshots inspected at 375/768/1280 with no horizontal overflow. Documented contracts, initial harness/sandbox issues, exact commands, manual checklist, deferred integration limitations and independent PR #67/#68 compatibility in docs/yassin-homepage-search-pr8.md. All integration tests used loopback HTTP mocks with browser APIs intercepted before rewrites; no shared backend/database, booking, payment, refund, account or notification mutation occurred. No dependencies, protected teammate features, previous prompt-log bytes or submission/Git publication state were changed. Future append-only log conflicts should retain every PR's entry.
 ================================================
+
+================================================
+Date: 2026-12-09
+Student: Frontend Team
+Tool: Claude Code
+Related Requirement: GEN-14, GEN-15, GEN-16, GEN-17 (Milestone 2 frontend design and motion, team-agreed whole-app scope)
+
+Prompt:
+Enhance and improve the whole frontend design; make it dynamic, animated and with motion.
+
+How the output was used:
+Re-themed the shared design tokens in globals.css around an airport-wayfinding direction (lapis brand blue, tarmac panels, signal yellow only for the departure board and flight paths) and switched the type to Barlow / Barlow Condensed. Added a split-flap departure board to the home hero using the official GEN-12 airport list, a route template with a page entrance, an animated PageHeader title, a sliding nav indicator, an animated mobile menu and account menu, dialog open/close transitions, toasts with entrance/exit and a countdown bar, a plane-on-a-route LoadingState, error nudges on alerts and field errors, a sliding home search tab control, and staggered arrival for result lists across areas. All motion respects prefers-reduced-motion. No component props, API calls, routes or business rules changed. Typecheck, lint and production build pass; frontend tests pass with PLAYWRIGHT_CHANNEL=chromium except flight-management.test.mjs, which fails the same way before these changes (module resolution). Checked screenshots at 375 and 1280 px.
+================================================

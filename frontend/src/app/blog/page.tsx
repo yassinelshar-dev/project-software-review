@@ -167,7 +167,7 @@ export default async function BlogListingPage({
         />
       ) : data ? (
         <>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="stagger grid gap-4 md:grid-cols-2">
             {data.items.map((post) => (
               <BlogPostCard key={post.id} post={post} />
             ))}

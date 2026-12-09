@@ -52,7 +52,7 @@ async function Reservations({ hotelId, page, status }: { hotelId: string; page: 
         <EmptyState title="No reservations" description="Reservations for your hotel will appear here." />
       ) : (
         <>
-          <ul className="space-y-3">
+          <ul className="stagger space-y-3">
             {data.items.map((r) => (
               <li key={r._id}>
                 <Card className="p-4">

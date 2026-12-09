@@ -27,7 +27,7 @@ export function FlightSearchResults({ data, query }: { data: FlightSearchRespons
     const title = returning ? "Return flights" : roundTrip ? "Outbound flights" : "Available flights";
     const selected = returning ? inbound : outbound;
     return (
-      <section aria-label={title} className="min-w-0 space-y-4">
+      <section aria-label={title} className="stagger min-w-0 space-y-4">
         <h2 className="text-xl font-semibold text-ink-900">{title} ({leg.meta.totalItems} options)</h2>
         {leg.items.map((option) => {
           const reason = returning ? outbound ? returnSelectionError(outbound, option) : "Select an outbound flight first." : null;

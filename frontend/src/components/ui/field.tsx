@@ -7,7 +7,7 @@ import { cn } from "@/lib/cn";
  */
 
 const control =
-  "block w-full rounded-lg border bg-surface px-3 text-sm text-ink-900 placeholder:text-ink-400 transition-colors focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-100 disabled:bg-page disabled:text-ink-500";
+  "block w-full rounded-lg border bg-surface px-3 text-sm text-ink-900 placeholder:text-ink-400 transition-[border-color,box-shadow,background-color] duration-200 ease-out hover:border-ink-400 focus:border-brand-500 focus:outline-none focus:ring-4 focus:ring-brand-100 disabled:bg-page disabled:text-ink-500";
 
 interface WrapperProps {
   id: string;
@@ -20,14 +20,14 @@ interface WrapperProps {
 
 function FieldWrapper({ id, label, hint, error, required, children }: WrapperProps) {
   return (
-    <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-medium text-ink-700">
+    <div className="group space-y-1.5">
+      <label htmlFor={id} className="block text-sm font-medium text-ink-700 transition-colors duration-200 group-focus-within:text-brand-700">
         {label}
         {required && <span className="ml-0.5 text-danger-600" aria-hidden>*</span>}
       </label>
       {children}
       {error ? (
-        <p id={`${id}-error`} className="text-sm text-danger-600" role="alert">
+        <p key={error} id={`${id}-error`} className="animate-nudge text-sm text-danger-600" role="alert">
           {error}
         </p>
       ) : hint ? (
@@ -135,7 +135,7 @@ export function CheckboxField({ label, error, className, ...rest }: CheckboxFiel
           type="checkbox"
           aria-invalid={!!error || undefined}
           aria-describedby={error ? `${id}-error` : undefined}
-          className={cn("mt-0.5 h-4 w-4 rounded border-line-strong accent-brand-600", className)}
+          className={cn("mt-0.5 h-4 w-4 rounded border-line-strong accent-brand-600 transition-transform active:scale-90", className)}
           {...rest}
         />
         <label htmlFor={id} className="text-sm text-ink-700">
@@ -143,7 +143,7 @@ export function CheckboxField({ label, error, className, ...rest }: CheckboxFiel
         </label>
       </div>
       {error && (
-        <p id={`${id}-error`} className="text-sm text-danger-600" role="alert">
+        <p key={error} id={`${id}-error`} className="animate-nudge text-sm text-danger-600" role="alert">
           {error}
         </p>
       )}

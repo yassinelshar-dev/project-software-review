@@ -7,11 +7,12 @@ type Variant = "primary" | "secondary" | "danger" | "ghost";
 type Size = "sm" | "md" | "lg";
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-60 whitespace-nowrap";
+  "inline-flex items-center justify-center gap-2 rounded-lg font-semibold tracking-[0.01em] whitespace-nowrap select-none transition-[background-color,border-color,color,box-shadow,transform] duration-200 ease-out active:scale-[0.97] disabled:cursor-not-allowed disabled:opacity-60 disabled:active:scale-100";
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700",
-  secondary: "border border-line-strong bg-surface text-ink-900 hover:bg-page",
-  danger: "bg-danger-600 text-white hover:bg-danger-700",
+  primary:
+    "bg-brand-600 text-white shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_6px_16px_-8px_var(--color-brand-600)] hover:-translate-y-px hover:bg-brand-700 hover:shadow-[0_1px_0_rgb(255_255_255/0.15)_inset,0_10px_22px_-10px_var(--color-brand-600)]",
+  secondary: "border border-line-strong bg-surface text-ink-900 hover:border-ink-400 hover:bg-page",
+  danger: "bg-danger-600 text-white hover:-translate-y-px hover:bg-danger-700",
   ghost: "text-ink-700 hover:bg-brand-50 hover:text-brand-700",
 };
 const sizes: Record<Size, string> = {

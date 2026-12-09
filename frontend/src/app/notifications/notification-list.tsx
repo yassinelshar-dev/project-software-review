@@ -50,7 +50,7 @@ export function NotificationList({ items, hasUnread }: { items: AppNotification[
           Mark all as read
         </Button>
       </div>
-      <ul className="space-y-3">
+      <ul className="stagger space-y-3">
         {items.map((n) => {
           const href = notificationHref(n);
           return (

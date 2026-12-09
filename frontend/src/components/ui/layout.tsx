@@ -18,12 +18,14 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <h1 className="text-2xl font-semibold tracking-tight text-ink-900">{title}</h1>
-        {description && <p className="mt-1 text-sm text-ink-500">{description}</p>}
+    <div className="mb-8 flex flex-col gap-4 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
+      <div className="min-w-0">
+        <h1 className="animate-title text-3xl text-ink-900 sm:text-4xl">{title}</h1>
+        {description && (
+          <p className="mt-2 max-w-2xl animate-fade text-base text-ink-500 [animation-delay:160ms]">{description}</p>
+        )}
       </div>
-      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="flex animate-fade flex-wrap gap-2 [animation-delay:220ms]">{actions}</div>}
     </div>
   );
 }
@@ -47,7 +49,7 @@ export function Card({
       {(title || actions) && (
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            {title && <h2 className="text-base font-semibold text-ink-900">{title}</h2>}
+            {title && <h2 className="text-lg font-semibold text-ink-900">{title}</h2>}
             {description && <p className="mt-1 text-sm text-ink-500">{description}</p>}
           </div>
           {actions}

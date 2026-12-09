@@ -4,56 +4,141 @@
  * Design tokens (GEN-17: one palette, one type scale for every page).
  * Use the semantic names in your classes: bg-brand-600, text-ink-700,
  * border-line, bg-surface. Do not hard-code other hex colours.
+ *
+ * Visual language: airport wayfinding. Lapis blue for actions, tarmac for the
+ * departure-board panel, signal yellow only for board characters and flight
+ * paths. Barlow (signage grotesque) for text, Barlow Condensed for headings.
  */
 @theme {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Brand: a calm travel blue */
-  --color-brand-50: #eff6ff;
-  --color-brand-100: #dbeafe;
-  --color-brand-200: #bfdbfe;
-  --color-brand-300: #93c5fd;
-  --color-brand-500: #3b82f6;
-  --color-brand-600: #1d4ed8;
-  --color-brand-700: #1e40af;
-  --color-brand-800: #1e3a8a;
+  /* Brand: lapis blue */
+  --color-brand-50: #eef3fb;
+  --color-brand-100: #dce6f6;
+  --color-brand-200: #b9cbec;
+  --color-brand-300: #8ba8dc;
+  --color-brand-500: #3a6cc4;
+  --color-brand-600: #1f4fa3;
+  --color-brand-700: #193f84;
+  --color-brand-800: #142f60;
+
+  /* Tarmac: the departure-board panel and dark hero surfaces */
+  --color-tarmac-700: #2a3446;
+  --color-tarmac-800: #1f2838;
+  --color-tarmac-900: #18202e;
+
+  /* Signal: wayfinding yellow, board characters and flight paths only */
+  --color-signal-300: #f8d877;
+  --color-signal-400: #f4c23d;
 
   /* Text */
-  --color-ink-900: #0f172a;
-  --color-ink-700: #334155;
-  --color-ink-500: #64748b;
-  --color-ink-400: #94a3b8;
+  --color-ink-900: #141b29;
+  --color-ink-800: #222b3c;
+  --color-ink-700: #364155;
+  --color-ink-500: #5d6879;
+  --color-ink-400: #8b95a5;
 
   /* Surfaces and borders */
-  --color-page: #f8fafc;
+  --color-page: #f2f4f7;
   --color-surface: #ffffff;
-  --color-line: #e2e8f0;
-  --color-line-strong: #cbd5e1;
+  --color-line: #e1e5ec;
+  --color-line-strong: #c6cdd8;
 
   /* Feedback (GEN-16) */
-  --color-success-50: #f0fdf4;
-  --color-success-600: #16a34a;
-  --color-success-700: #15803d;
-  --color-warning-50: #fffbeb;
-  --color-warning-600: #d97706;
-  --color-warning-700: #b45309;
-  --color-danger-50: #fef2f2;
-  --color-danger-600: #dc2626;
-  --color-danger-700: #b91c1c;
+  --color-success-50: #eefbf3;
+  --color-success-600: #15905a;
+  --color-success-700: #0f7448;
+  --color-warning-50: #fff8e8;
+  --color-warning-600: #c77a06;
+  --color-warning-700: #9c5d05;
+  --color-danger-50: #fdf1f1;
+  --color-danger-600: #d23434;
+  --color-danger-700: #ad2626;
 
-  --radius-card: 0.75rem;
+  --radius-card: 0.875rem;
+
+  /* Motion: one easing family for the whole app */
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  --animate-page-in: page-in 420ms var(--ease-out-soft) both;
+  --animate-rise: rise 520ms var(--ease-out-soft) both;
+  --animate-fade: fade 300ms ease-out both;
+  --animate-pop: pop 220ms var(--ease-out-soft) both;
+  --animate-nudge: nudge 420ms var(--ease-out-soft) both;
+  --animate-float: float 4s ease-in-out infinite;
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-title: title-in 640ms var(--ease-out-soft) both;
+
+  @keyframes page-in {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(14px) scale(0.99); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: translateY(-4px) scale(0.96); }
+    to { opacity: 1; transform: none; }
+  }
+  @keyframes nudge {
+    0% { opacity: 0; transform: translateX(0); }
+    20% { opacity: 1; transform: translateX(-6px); }
+    45% { transform: translateX(5px); }
+    70% { transform: translateX(-2px); }
+    100% { transform: none; }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(-2deg); }
+    50% { transform: translateY(-6px) rotate(2deg); }
+  }
+  @keyframes shimmer {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+  }
+  @keyframes title-in {
+    from { opacity: 0; clip-path: inset(0 0 100% 0); transform: translateY(0.35em); }
+    to { opacity: 1; clip-path: inset(0 0 -10% 0); transform: none; }
+  }
 }
 
 html {
   color-scheme: light;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--color-page);
   color: var(--color-ink-900);
   font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.55;
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 0, "kern" 1;
+}
+
+/* Headings use the condensed cut: signage width, tight but readable. */
+h1, h2, h3 {
+  font-family: var(--font-display);
+  letter-spacing: 0.005em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 { font-weight: 700; }
+h2, h3 { font-weight: 600; }
+
+p { text-wrap: pretty; }
+
+::selection {
+  background: var(--color-signal-300);
+  color: var(--color-ink-900);
 }
 
 /* Visible keyboard focus everywhere (GEN-15) */
@@ -62,6 +147,173 @@ body {
   outline-offset: 2px;
 }
 
+/* ---------- Dialogs: spring open, fade the backdrop (GEN-03) ---------- */
+dialog {
+  transition:
+    opacity 220ms var(--ease-out-soft),
+    transform 260ms var(--ease-spring),
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+}
+dialog[open] {
+  opacity: 1;
+  transform: none;
+}
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+}
 dialog::backdrop {
-  background: rgb(15 23 42 / 0.45);
+  background: rgb(20 27 41 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background-color 220ms ease-out,
+    backdrop-filter 220ms ease-out,
+    overlay 220ms allow-discrete,
+    display 220ms allow-discrete;
+}
+dialog[open]::backdrop {
+  background: rgb(20 27 41 / 0.5);
+  backdrop-filter: blur(3px);
+}
+@starting-style {
+  dialog[open]::backdrop {
+    background: rgb(20 27 41 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+
+/* ---------- Lists that arrive after an action (search results, feeds) ---------- */
+/* Put `stagger` on the parent; children rise in one after another (page size is 10). */
+.stagger > * {
+  animation: var(--animate-rise);
+}
+.stagger > :nth-child(2) { animation-delay: 50ms; }
+.stagger > :nth-child(3) { animation-delay: 100ms; }
+.stagger > :nth-child(4) { animation-delay: 150ms; }
+.stagger > :nth-child(5) { animation-delay: 200ms; }
+.stagger > :nth-child(6) { animation-delay: 250ms; }
+.stagger > :nth-child(7) { animation-delay: 300ms; }
+.stagger > :nth-child(8) { animation-delay: 350ms; }
+.stagger > :nth-child(9) { animation-delay: 400ms; }
+.stagger > :nth-child(n + 10) { animation-delay: 450ms; }
+
+/* Skeleton block for loading placeholders. */
+.skeleton {
+  border-radius: 0.5rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-line) 0%,
+    var(--color-page) 40%,
+    var(--color-line) 80%
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* ---------- Header: gains depth once the page scrolls ---------- */
+@supports (animation-timeline: scroll()) {
+  .header-scroll {
+    animation: header-lift linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 80px;
+  }
+  @keyframes header-lift {
+    from { box-shadow: 0 0 0 0 rgb(20 27 41 / 0); }
+    to { box-shadow: 0 6px 24px -12px rgb(20 27 41 / 0.28); }
+  }
+}
+
+/* ---------- Loading: a plane flying a dashed route ---------- */
+.route-path {
+  stroke-dasharray: 4 6;
+  animation: route-dash 1s linear infinite;
+}
+@keyframes route-dash {
+  to { stroke-dashoffset: -20; }
+}
+.route-plane {
+  offset-path: path("M 6 46 Q 60 -6 114 46");
+  offset-rotate: auto;
+  animation: route-fly 1.8s var(--ease-out-soft) infinite;
+}
+@keyframes route-fly {
+  0% { offset-distance: 0%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* ---------- Split-flap departure board (home hero) ---------- */
+.flap {
+  display: inline-grid;
+  place-items: center;
+  width: 1.05em;
+  height: 1.45em;
+  border-radius: 0.14em;
+  background: linear-gradient(
+    to bottom,
+    var(--color-tarmac-700) 0 49%,
+    var(--color-tarmac-900) 49% 51%,
+    var(--color-tarmac-800) 51% 100%
+  );
+  color: var(--color-signal-400);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+  perspective: 300px;
+  box-shadow: inset 0 -1px 0 rgb(0 0 0 / 0.35);
+}
+.flap[data-flipping="true"] > span {
+  animation: flap-turn 90ms linear;
+}
+@keyframes flap-turn {
+  0% { transform: rotateX(0deg); }
+  50% { transform: rotateX(-90deg); opacity: 0.4; }
+  100% { transform: rotateX(0deg); }
+}
+
+/* ---------- Respect reduced motion everywhere (GEN-15) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+    scroll-behavior: auto !important;
+  }
+  .route-plane {
+    offset-distance: 50%;
+    opacity: 1;
+  }
+}
+
+/* ---------- Toasts (GEN-16): slide in, count down, slide out ---------- */
+.toast {
+  animation: toast-in 320ms var(--ease-spring) both;
+}
+.toast-leaving {
+  animation: toast-out 220ms ease-in both;
+}
+.toast-timer {
+  animation-name: toast-timer;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(16px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes toast-out {
+  to { opacity: 0; transform: translateX(24px) scale(0.97); }
+}
+@keyframes toast-timer {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
 }
